@@ -8,7 +8,7 @@ Veille technologique INFO5 · séance du 30 novembre 2026
 * '''Enseignant''' : Didier Donsez
 * '''Séance''' : 30 novembre 2026
 * '''Présentation''' : [[Media:VT2026_HybridNets.pdf|Diaporama PDF]]
-* '''Démonstration''' : application locale avec modèle préentraîné, parcours guidé et essais de secours. Aucun hébergement distant.
+* '''Démonstration''' : [https://github.com/arhis222/VTS/tree/master/demo code et données], à lancer localement avec [https://github.com/arhis222/VTS/blob/master/Lancer_demo.command Lancer_demo.command] ; modèle préentraîné, parcours guidé et essais de secours.
 
 == Résumé ==
 
@@ -40,7 +40,7 @@ HybridNets associe un extracteur de la famille EfficientNet à une fusion multi-
 
 La détection repose sur des ancres et sur des sorties de classification et de régression de boîtes. Les auteurs proposent une adaptation automatique des ancres, des choix de têtes et une stratégie d’apprentissage pour équilibrer le système. Les branches de segmentation reconstruisent une prédiction dense. La configuration et le checkpoint déterminent précisément les catégories disponibles : le nom d’une tâche ne garantit pas la prise en charge de toutes les classes imaginables.
 
-L’objectif d’apprentissage combine plusieurs composantes. Une écriture simplifiée est une somme pondérée des pertes de détection, de route et de lignes. Cette formule pédagogique ne reproduit pas toutes les composantes du code. Le déséquilibre entre fond et lignes fines nécessite une attention particulière. Une diminution de la perte totale ne suffit pas à établir que chaque tâche progresse. Il faut suivre les métriques séparément et réaliser des ablations pour isoler les contributions de l’architecture ou de l’entraînement.
+L’article écrit la perte multitâche sous la forme L = α·L<sub>dét</sub> + β·L<sub>seg</sub> : les coefficients équilibrent détection et segmentation. La route et les lignes appartiennent à une même tête de segmentation à trois classes, fond compris. Le code détaille plusieurs composantes à l’intérieur de ces deux termes. Le déséquilibre entre fond et lignes fines nécessite une attention particulière. Une diminution de la perte totale ne suffit pas à établir que chaque tâche progresse. Il faut suivre les métriques séparément et réaliser des ablations pour isoler les contributions de l’architecture ou de l’entraînement.
 
 [[File:VT2026_HybridNets_Architecture.jpg|thumb|800px|Architecture publiée par les auteurs de HybridNets. Source : dépôt officiel.]]
 
@@ -73,7 +73,7 @@ Source : tableau du dépôt officiel. Résultats publiés, pas nos mesures.
 
 HybridNets est associé à FPT University [1, 2] ; YOLOP, porté par une équipe de HUST, constitue une alternative multitâche proche [3]. Le besoin visé est la perception embarquée, notamment pour l’assistance à la conduite. Un assemblage de spécialistes représente un second choix. Il peut dupliquer des calculs, mais permet de modifier, dimensionner et valider les composants plus indépendamment. Le choix dépend de la priorité donnée à chaque tâche et des contraintes de maintenance. La disponibilité du code et des poids réduit le coût d’expérimentation. Elle ne démontre pas une utilisation industrielle de série.
 
-Pour un système embarqué, la latence globale inclut la préparation de l’image, le réseau et le post-traitement. Une mesure doit préciser le processeur ou accélérateur, la résolution, la précision numérique, le lot et les versions logicielles. Un échauffement, une synchronisation de l’accélérateur et plusieurs répétitions évitent certains biais. Il faut distinguer débit et latence et publier une dispersion. Réduire la résolution ou quantifier peut modifier la qualité des petites structures. En 2026, HybridNets reste ici un cas d’étude de 2022, sans prétention de leadership actuel.
+L’article rapporte 37 ms pour HybridNets contre 52 ms pour YOLOP sur V100, en FP16, avec un lot de 1 : il s’agit du réseau seul, hors prétraitement et NMS [1]. Pour un système embarqué, la latence globale inclut aussi la préparation de l’image et le post-traitement. Une mesure doit préciser le processeur ou accélérateur, la résolution, la précision numérique, le lot et les versions logicielles. Un échauffement, une synchronisation de l’accélérateur et plusieurs répétitions évitent certains biais. Il faut distinguer débit et latence et publier une dispersion. Réduire la résolution ou quantifier peut modifier la qualité des petites structures. HybridNets reste ici un cas d’étude de 2022. YOLOPv2 rapporte 83,4 % de mAP50 et 93,2 % de mIoU route [5] ; Sparse U-PDP rapporte 84,1 % d’AP50 pour la classe véhicule et 93,0 % de mIoU route [6]. Ces protocoles publiés ne sont pas harmonisés : ces nombres ne forment pas un classement direct pour 2026.
 
 == Démonstration et portée des observations ==
 
@@ -102,3 +102,7 @@ HybridNets illustre un partage de calcul pertinent à examiner, avec des gains p
 [3] Dong Wu et al. ''YOLOP: You Only Look Once for Panoptic Driving Perception''. Documentation et implémentation officielle : https://github.com/hustvl/YOLOP. Consulté le 12 novembre 2026. Alternative proche pour comparer les choix multitâches. Les comparaisons numériques de cette synthèse proviennent du tableau [2].
 
 [4] Fisher Yu et al. ''BDD100K: A Diverse Driving Dataset for Heterogeneous Multitask Learning''. CVPR, 2020, p. 2636–2645. https://openaccess.thecvf.com/content_CVPR_2020/html/Yu_BDD100K_A_Diverse_Driving_Dataset_for_Heterogeneous_Multitask_Learning_CVPR_2020_paper.html. Référence pour le périmètre du jeu et la diversité des tâches.
+
+[5] Cheng Han et al. ''YOLOPv2: Better, Faster, Stronger for Panoptic Driving Perception''. arXiv:2208.11434, 2022. https://arxiv.org/abs/2208.11434. Source primaire des chiffres YOLOPv2.
+
+[6] Hai Wang et al. ''Sparse U-PDP: A Unified Multi-Task Framework for Panoptic Driving Perception''. IEEE Transactions on Intelligent Transportation Systems, 2023. https://doi.org/10.1109/TITS.2023.3273286. Source primaire des chiffres Sparse U-PDP.

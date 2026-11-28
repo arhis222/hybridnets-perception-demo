@@ -100,4 +100,7 @@ if __name__=='__main__':
   print('Résultats de secours enregistrés.',flush=True)
  else:request_result({'scene':'1'})
  print(f'Démonstration prête : http://127.0.0.1:{args.port}',flush=True)
- ThreadingHTTPServer(('127.0.0.1',args.port),partial(Handler,directory=str(ROOT))).serve_forever()
+ try:
+  ThreadingHTTPServer(('127.0.0.1',args.port),partial(Handler,directory=str(ROOT))).serve_forever()
+ except KeyboardInterrupt:
+  print('\nDémonstration arrêtée.',flush=True)

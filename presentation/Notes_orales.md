@@ -50,7 +50,7 @@ Sources :  https://arxiv.org/abs/2203.09035 ; https://github.com/datvuthanh/Hybr
 
 Arhan · durée cible 50 s
 
-Voici cette fois une comparaison contrôlée : exactement la même scène avant et après inférence. La sortie de droite conserve l’image et lui superpose les prédictions. Les couleurs sont fixées par notre code d’affichage. Il serait trompeur de les interpréter comme une carte d’incertitude. Les scores des boîtes sont les scores du détecteur, pas une garantie de détection correcte. Pour juger une boîte, il faut vérifier l’objet présent et sa localisation. Pour juger un masque, il faut disposer d’une annotation par pixel. Nous avons vérifié que le modèle s’exécute, mais nous n’avons pas produit ces annotations. Cette distinction explique pourquoi notre démonstration montrera des observations plutôt qu’une nouvelle mAP.
+Voici la même scène avant et après inférence. À droite, les couleurs indiquent les classes prédites : la route, les lignes et les boîtes de véhicules. Elles sont choisies par notre affichage ; elles ne représentent pas une incertitude. Les scores appartiennent au détecteur. Pour évaluer la justesse des boîtes ou des masques, il faudrait des annotations de référence. Nous n’en avons pas pour cet essai : la démo montrera donc des observations, pas une nouvelle mAP.
 
 Sources : https://arxiv.org/abs/2203.09035 ; https://github.com/datvuthanh/HybridNets ; https://github.com/hustvl/YOLOP ; https://openaccess.thecvf.com/content_CVPR_2020/html/Yu_BDD100K_A_Diverse_Driving_Dataset_for_Heterogeneous_Multitask_Learning_CVPR_2020_paper.html
 
@@ -82,7 +82,7 @@ Sources : https://arxiv.org/abs/2203.09035 ; https://github.com/datvuthanh/Hybri
 
 Arhan · durée cible 60 s
 
-Chaque tâche apporte un signal d’erreur. L’expression affichée simplifie leur combinaison avec des coefficients lambda. Le code contient plusieurs composantes, notamment classification et localisation pour la détection. Si une tâche domine, les paramètres partagés peuvent évoluer au détriment d’une autre : c’est le risque de transfert négatif. Une baisse de la perte totale ne prouve donc pas une amélioration de toutes les sorties. Il faut suivre chaque métrique séparément. Pour attribuer un gain à un choix précis, on réalise une ablation : on modifie cet élément en conservant les autres conditions aussi constantes que possible.
+Chaque tâche apporte un signal d’erreur. L’article combine la perte de détection et la perte de segmentation avec deux coefficients, alpha et bêta. La route et les lignes sont distinguées par une même tête de segmentation à trois classes, fond compris. Le code détaille plusieurs composantes pour la détection, notamment classification et localisation. Si une tâche domine, les paramètres partagés peuvent évoluer au détriment d’une autre : c’est le risque de transfert négatif. Il faut donc suivre chaque métrique séparément. Pour attribuer un gain à un choix précis, on réalise une ablation en conservant les autres conditions aussi constantes que possible.
 
 Sources :  https://arxiv.org/abs/2203.09035 ; https://github.com/datvuthanh/HybridNets ; https://github.com/hustvl/YOLOP ; https://openaccess.thecvf.com/content_CVPR_2020/html/Yu_BDD100K_A_Diverse_Driving_Dataset_for_Heterogeneous_Multitask_Learning_CVPR_2020_paper.html
 
@@ -90,7 +90,7 @@ Sources :  https://arxiv.org/abs/2203.09035 ; https://github.com/datvuthanh/Hybr
 
 Arhan · durée cible 55 s
 
-BDD100K comprend cent mille vidéos dans son ensemble global et propose plusieurs tâches annotées. La diversité des lieux, de la lumière et de la météo aide à étudier la généralisation. Cependant, chaque tâche utilise des sous-ensembles et des annotations spécifiques. Il serait incorrect d’annoncer que toutes les expériences utilisent toutes les vidéos avec toutes les annotations. Il faut également séparer les séquences d’apprentissage et de test. Des images voisines d’une même vidéo peuvent être presque identiques et produire une évaluation trop favorable. Enfin, ce jeu reste un échantillon des situations possibles.
+BDD100K rassemble cent mille vidéos et plusieurs types d’annotations. La diversité des lieux, de la lumière et de la météo aide à étudier la généralisation. Chaque tâche exploite toutefois son propre sous-ensemble annoté. Il faut aussi séparer les séquences d’apprentissage et de test : des images voisines d’une même vidéo se ressemblent et peuvent rendre l’évaluation trop favorable. Le jeu couvre de nombreuses scènes, sans épuiser les situations de conduite.
 
 Sources :  https://arxiv.org/abs/2203.09035 ; https://github.com/datvuthanh/HybridNets ; https://github.com/hustvl/YOLOP ; https://openaccess.thecvf.com/content_CVPR_2020/html/Yu_BDD100K_A_Diverse_Driving_Dataset_for_Heterogeneous_Multitask_Learning_CVPR_2020_paper.html
 
@@ -114,7 +114,7 @@ Sources :  https://arxiv.org/abs/2203.09035 ; https://github.com/datvuthanh/Hybr
 
 Adam · durée cible 50 s
 
-Le résultat devient plus intéressant lorsqu’on regarde les écarts. HybridNets améliore les deux valeurs affichées pour la détection et les lignes, mais la valeur de route recule. Cette situation est typique d’un compromis multitâche. Nous ne pouvons pas attribuer l’écart à une seule cause avec ce tableau. Il faudrait une ablation contrôlée pour distinguer architecture, perte, données et entraînement. Il serait également incorrect de faire une moyenne de ces écarts pour décider du meilleur modèle, car les métriques et les enjeux diffèrent. Dans une application donnée, le coût d’une erreur de route peut être très différent du coût d’une boîte légèrement décalée. Enfin, les tableaux ne donnent pas ici la variabilité sur plusieurs entraînements. Un petit écart ne doit pas devenir une certitude générale.
+HybridNets améliore les valeurs affichées pour la détection et les lignes, tandis que celle de la route recule. C’est un compromis entre tâches : ces métriques ne se résument pas à une moyenne, car leurs usages et leurs coûts d’erreur diffèrent. Le tableau ne permet pas d’attribuer cet écart à l’architecture, à la perte ou aux données ; il faudrait une ablation contrôlée. Il ne donne pas non plus la variabilité entre entraînements, donc un petit écart reste à interpréter avec prudence.
 
 Sources : https://arxiv.org/abs/2203.09035 ; https://github.com/datvuthanh/HybridNets ; https://github.com/hustvl/YOLOP ; https://openaccess.thecvf.com/content_CVPR_2020/html/Yu_BDD100K_A_Diverse_Driving_Dataset_for_Heterogeneous_Multitask_Learning_CVPR_2020_paper.html
 
@@ -122,7 +122,7 @@ Sources : https://arxiv.org/abs/2203.09035 ; https://github.com/datvuthanh/Hybri
 
 Adam · durée cible 55 s
 
-YOLOP est une alternative proche qui traite les mêmes grandes tâches. On peut également assembler des modèles spécialisés. Cette dernière solution risque de dupliquer du calcul, mais permet de modifier plus indépendamment les composants. Le choix dépend de la performance attendue pour chaque tâche et du coût de maintenance. Les équipes de recherche et les communautés open source rendent ces systèmes accessibles pour l’expérimentation. La disponibilité du code ne prouve cependant pas un déploiement automobile de série. HybridNets est un cas d’étude publié en 2022. Nous ne le présentons pas comme l’état de l’art de 2026.
+YOLOP est une alternative proche qui traite les mêmes grandes tâches. On peut aussi assembler trois modèles spécialisés. Cette solution peut dupliquer des calculs, mais permet de faire évoluer chaque composant indépendamment. Le choix dépend des performances par tâche, du matériel et du coût de maintenance. Les dépôts publics permettent d’expérimenter ces modèles. HybridNets reste ici notre cas d’étude publié en 2022 ; la question des approches plus récentes figure en annexe.
 
 Sources :  https://arxiv.org/abs/2203.09035 ; https://github.com/datvuthanh/HybridNets ; https://github.com/hustvl/YOLOP ; https://openaccess.thecvf.com/content_CVPR_2020/html/Yu_BDD100K_A_Diverse_Driving_Dataset_for_Heterogeneous_Multitask_Learning_CVPR_2020_paper.html
 
@@ -138,7 +138,7 @@ Sources : https://github.com/datvuthanh/HybridNets ; demo/server.py ; demo/Prove
 
 Adam · durée cible 50 s
 
-Le temps du réseau n’est qu’une partie du temps total. Il faut préparer l’image, exécuter le modèle, filtrer les sorties et éventuellement les afficher. Une mesure utile précise le matériel, la résolution, le lot et la précision numérique. Elle utilise un échauffement et plusieurs répétitions. Sur accélérateur, on doit synchroniser les calculs avant de lire le chronomètre. Le débit et la latence ne sont pas interchangeables. Notre étude ne fournit pas un benchmark local de FPS. Réduire la résolution ou quantifier demanderait aussi de mesurer à nouveau la qualité, surtout pour les petits objets et les lignes.
+Le temps total inclut la préparation de l’image, le réseau et le traitement des sorties. Dans l’article, le réseau seul prend 37 ms pour HybridNets et 52 ms pour YOLOP sur V100, en FP16 et avec un lot de un ; le prétraitement et la suppression des boîtes redondantes sont exclus. Pour mesurer notre propre chaîne, il faudrait fixer résolution et matériel, effectuer un échauffement puis répéter les mesures en synchronisant le GPU. Nous n’annonçons donc pas de FPS local.
 
 Sources :  https://arxiv.org/abs/2203.09035 ; https://github.com/datvuthanh/HybridNets ; https://github.com/hustvl/YOLOP ; https://openaccess.thecvf.com/content_CVPR_2020/html/Yu_BDD100K_A_Diverse_Driving_Dataset_for_Heterogeneous_Multitask_Learning_CVPR_2020_paper.html
 
@@ -146,7 +146,7 @@ Sources :  https://arxiv.org/abs/2203.09035 ; https://github.com/datvuthanh/Hybr
 
 Adam · durée cible 45 s
 
-Pour observer une sensibilité sans réentraîner, nous utilisons la même scène dans trois conditions. L’original sert de référence visuelle. La deuxième image multiplie les intensités par 0,35. La troisième applique un flou gaussien de noyau vingt-et-un par vingt-et-un avec sigma cinq. Nous conservons les poids et les seuils. Cela contrôle certaines variables, mais ne crée pas une expérience représentative de la conduite de nuit ou de la pluie. L’image assombrie n’ajoute notamment ni bruit de capteur ni reflets complexes. Nous avons une seule scène, donc nous ne cherchons pas une moyenne générale de performance. Nous voulons savoir si les sorties changent et quelles zones mériteraient ensuite une annotation et une étude plus large.
+Nous utilisons la même scène dans trois conditions, avec les mêmes poids et seuils. L’original sert de référence ; la deuxième image est assombrie à 35 % de son intensité ; la troisième subit un flou gaussien de noyau 21 × 21 et de sigma 5. Nous observons ainsi les changements de sorties sur une scène contrôlée. L’assombrissement ne reproduit pas le bruit ni les reflets d’une caméra de nuit ; une évaluation générale demanderait davantage de scènes annotées.
 
 Sources : https://arxiv.org/abs/2203.09035 ; https://github.com/datvuthanh/HybridNets ; https://github.com/hustvl/YOLOP ; https://openaccess.thecvf.com/content_CVPR_2020/html/Yu_BDD100K_A_Diverse_Driving_Dataset_for_Heterogeneous_Multitask_Learning_CVPR_2020_paper.html
 
@@ -174,7 +174,7 @@ Sources : https://github.com/datvuthanh/HybridNets ; demo/Technique.md ; demo/Pr
 
 Adam · durée cible 40 s
 
-Ces deux sorties permettent de reprendre calmement ce que la démonstration a montré. Les poids et les seuils sont identiques. Les scores des véhicules éloignés changent et des boîtes apparaissent dans une région d’arbres sur la version floue. La comparaison est qualitative, parce que nous n’avons pas constitué une vérité terrain de cet essai. Un score plus faible ne permet pas de calculer directement une baisse de précision. L’observation est néanmoins utile pour préparer l’expérience suivante : annoter les régions ambiguës, traiter plusieurs séquences et mesurer séparément faux positifs, objets manqués et qualité des masques. Une belle superposition ne dispense pas de cette étape.
+La comparaison met en évidence deux changements : les scores de véhicules éloignés varient et des boîtes apparaissent près des arbres sur l’image floue. Les poids et les seuils sont identiques ; c’est donc l’entrée qui change ici. Sans annotations de référence, nous décrivons des sorties, pas une baisse mesurée de précision. L’étape suivante serait d’annoter plusieurs séquences et de compter séparément les faux positifs, les objets manqués et les erreurs des masques.
 
 Sources : https://arxiv.org/abs/2203.09035 ; https://github.com/datvuthanh/HybridNets ; https://github.com/hustvl/YOLOP ; https://openaccess.thecvf.com/content_CVPR_2020/html/Yu_BDD100K_A_Diverse_Driving_Dataset_for_Heterogeneous_Multitask_Learning_CVPR_2020_paper.html
 
@@ -182,7 +182,7 @@ Sources : https://arxiv.org/abs/2203.09035 ; https://github.com/datvuthanh/Hybri
 
 Adam · durée cible 35 s
 
-Nous conservons aussi cet exemple parce qu’il résiste à une conclusion trop simple. Malgré l’assombrissement, plusieurs boîtes restent visibles. Il serait donc incorrect de dire : le modèle ne fonctionne pas lorsque l’image devient sombre. La vraie question est la distribution des erreurs sur un ensemble approprié de scènes, avec leurs annotations. Ce résultat nous apprend surtout à ne pas sélectionner seulement les images qui confirment notre hypothèse. Il faut présenter les exemples qui vont dans l’autre sens et expliquer ce qu’ils ne permettent pas encore de conclure.
+Sur l’image assombrie, plusieurs boîtes restent visibles. Ce contre-exemple empêche de conclure que le modèle échoue systématiquement dans l’obscurité. Il rappelle aussi qu’il faut montrer les scènes qui contredisent notre première impression. Pour connaître la fréquence réelle des erreurs, il faudrait un ensemble de scènes annotées, notamment en faible lumière.
 
 Sources : https://arxiv.org/abs/2203.09035 ; https://github.com/datvuthanh/HybridNets ; https://github.com/hustvl/YOLOP ; https://openaccess.thecvf.com/content_CVPR_2020/html/Yu_BDD100K_A_Diverse_Driving_Dataset_for_Heterogeneous_Multitask_Learning_CVPR_2020_paper.html
 
@@ -214,7 +214,7 @@ Sources :  https://arxiv.org/abs/2203.09035 ; https://github.com/datvuthanh/Hybr
 
 Adam · durée cible 0 s
 
-Les liens complets figurent dans les notes et dans la fiche de synthèse. Les chiffres de comparaison proviennent du tableau du dépôt HybridNets, les sorties de notre essai proviennent des exécutions documentées dans demo/Provenance.json. Les sources principales sont des publications et des dépôts officiels. Les exemples des autres groupes nous ont servi à améliorer la progression pédagogique et la structure de la fiche, sans reprendre leurs explications techniques. Nous pouvons maintenant répondre aux questions. Les deux diapositives suivantes sont des annexes à utiliser seulement si une question les appelle.
+Les publications et dépôts cités permettent de retrouver les chiffres, et le manifeste de la démo documente nos essais. Les deux diapositives suivantes servent uniquement aux questions.
 
 Sources : https://arxiv.org/abs/2203.09035 ; https://github.com/datvuthanh/HybridNets ; https://github.com/hustvl/YOLOP ; https://openaccess.thecvf.com/content_CVPR_2020/html/Yu_BDD100K_A_Diverse_Driving_Dataset_for_Heterogeneous_Multitask_Learning_CVPR_2020_paper.html
 
@@ -230,6 +230,6 @@ Sources : https://arxiv.org/abs/2203.09035 ; https://github.com/datvuthanh/Hybri
 
 Adam · durée cible 0 s
 
-Réponses à développer selon la question. Ne pas attribuer une baisse à un conflit de tâches sans ablation. Ne pas annoncer que notre test sombre représente toutes les caméras de nuit. Ne pas transformer l’absence d’annotation en mesure de performance. Pour prolonger l’étude, proposer plusieurs séquences, des annotations vérifiées et un benchmark harmonisé.
+Pour la question sur 2026, citer deux successeurs documentés : YOLOPv2 annonce 83,4 % de mAP50 et 93,2 % de mIoU pour la route ; Sparse U-PDP annonce 84,1 % d’AP50 pour la classe véhicule et 93,0 % de mIoU pour la route. Ces chiffres viennent de publications différentes et leurs protocoles ne sont pas harmonisés ; ils n’établissent pas un classement direct. Pour prolonger l’étude, proposer des annotations vérifiées et un benchmark commun.
 
-Sources : https://arxiv.org/abs/2203.09035 ; https://github.com/datvuthanh/HybridNets ; https://github.com/hustvl/YOLOP ; https://openaccess.thecvf.com/content_CVPR_2020/html/Yu_BDD100K_A_Diverse_Driving_Dataset_for_Heterogeneous_Multitask_Learning_CVPR_2020_paper.html
+Sources : https://arxiv.org/abs/2203.09035 ; https://arxiv.org/abs/2208.11434 ; https://doi.org/10.1109/TITS.2023.3273286 ; https://github.com/datvuthanh/HybridNets ; https://github.com/hustvl/YOLOP ; https://openaccess.thecvf.com/content_CVPR_2020/html/Yu_BDD100K_A_Diverse_Driving_Dataset_for_Heterogeneous_Multitask_Learning_CVPR_2020_paper.html

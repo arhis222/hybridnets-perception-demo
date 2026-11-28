@@ -17,7 +17,7 @@ Le diaporama conserve 27 pages : un parcours de 25 diapositives, sources compris
 
 ## Démonstration
 
-Double-cliquer sur **Lancer_demo.command** et garder le terminal ouvert. Adresse : http://127.0.0.1:8765. Arrêter avec Ctrl+C dans le terminal. L’environnement local est déjà présent dans `demo/.venv/`.
+Double-cliquer sur **Lancer_demo.command** (macOS) ou lancer `bash Lancer_demo.command` (Linux), puis garder le terminal ouvert. Adresse : http://127.0.0.1:8765. Arrêter avec Ctrl+C. Le script crée `demo/.venv/` et installe les dépendances si elles manquent ; la première installation nécessite une connexion Internet. Sur Linux, PyTorch et Torchvision sont installés depuis l’index CPU officiel afin d’éviter les paquets CUDA. Une fois l’installation terminée, le modèle et la démo fonctionnent sans réseau. Ne pas copier ni partager `demo/.venv/` : cet environnement dépend de la machine. Copier en revanche `demo/model/hybridnets.pth` et le reste du dossier.
 
 Ouvrir directement `demo/index.html` active un mode de secours : les trois essais sauvegardés restent consultables sans serveur. Les réglages libres nécessitent le modèle local.
 

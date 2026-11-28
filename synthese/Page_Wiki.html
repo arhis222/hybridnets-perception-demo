@@ -175,10 +175,39 @@
       @media print {
         body {
           background: white;
+          font: 12px/1.42 Arial, sans-serif;
         }
         main {
           border: 0;
           padding: 0;
+          max-width: none;
+        }
+        h1 {
+          font-size: 24px;
+          margin: 8px 0;
+        }
+        h2 {
+          font-size: 18px;
+          margin-top: 18px;
+        }
+        p {
+          margin: 8px 0;
+        }
+        .metadata, .wikitable {
+          margin: 10px 0;
+        }
+        .metadata td, .metadata th, .wikitable td, .wikitable th {
+          padding: 4px 7px;
+        }
+        figure {
+          margin: 10px 0;
+        }
+        figure img {
+          max-height: 250px;
+          object-fit: contain;
+        }
+        figcaption, .caption {
+          font-size: 10px;
         }
         .toc {
           display: none;
@@ -397,10 +426,11 @@
           classes imaginables.
         </p>
         <p>
-          L’objectif d’apprentissage combine plusieurs composantes. Une écriture
-          simplifiée est une somme pondérée des pertes de détection, de route et
-          de lignes. Cette formule pédagogique ne reproduit pas toutes les
-          composantes du code. Le déséquilibre entre fond et lignes fines
+          L’article écrit la perte multitâche sous la forme
+          L = α·L<sub>dét</sub> + β·L<sub>seg</sub> : les coefficients équilibrent
+          détection et segmentation. La route et les lignes appartiennent à une
+          même tête de segmentation à trois classes, fond compris. Le code
+          détaille plusieurs composantes à l’intérieur de ces deux termes. Le déséquilibre entre fond et lignes fines
           nécessite une attention particulière. Une diminution de la perte
           totale ne suffit pas à établir que chaque tâche progresse. Il faut
           suivre les métriques séparément et réaliser des ablations pour isoler
@@ -527,15 +557,22 @@
           pas une utilisation industrielle de série.
         </p>
         <p>
-          Pour un système embarqué, la latence globale inclut la préparation de
-          l’image, le réseau et le post-traitement. Une mesure doit préciser le
+          L’article rapporte 37 ms pour HybridNets contre 52 ms pour YOLOP
+          sur V100, en FP16, avec un lot de 1 : il s’agit du réseau seul, hors
+          prétraitement et NMS <a href="#ref-1" class="ref">[1]</a>. Pour un système
+          embarqué, la latence globale inclut aussi la préparation de l’image
+          et le post-traitement. Une mesure doit préciser le
           processeur ou accélérateur, la résolution, la précision numérique, le
           lot et les versions logicielles. Un échauffement, une synchronisation
           de l’accélérateur et plusieurs répétitions évitent certains biais. Il
           faut distinguer débit et latence et publier une dispersion. Réduire la
           résolution ou quantifier peut modifier la qualité des petites
-          structures. En 2026, HybridNets reste ici un cas d’étude de 2022, sans
-          prétention de leadership actuel.
+          structures. HybridNets reste ici un cas d’étude de 2022. YOLOPv2 rapporte 83,4 %
+          de mAP50 et 93,2 % de mIoU route <a href="#ref-5" class="ref">[5]</a> ;
+          Sparse U-PDP rapporte 84,1 % d’AP50 pour la classe véhicule et 93,0 %
+          de mIoU route <a href="#ref-6" class="ref">[6]</a>. Ces protocoles publiés
+          ne sont pas harmonisés : ces nombres ne forment pas un classement
+          direct pour 2026.
         </p>
       </section>
       <section id="section-9">
@@ -683,6 +720,15 @@
             >https://openaccess.thecvf.com/content_CVPR_2020/html/Yu_BDD100K_A_Diverse_Driving_Dataset_for_Heterogeneous_Multitask_Learning_CVPR_2020_paper.html.</a
           >
           Référence pour le périmètre du jeu et la diversité des tâches.
+        </p>
+        <p id="ref-5"><a href="#ref-5" class="ref">[5]</a> Cheng Han et al.
+          <em>YOLOPv2: Better, Faster, Stronger for Panoptic Driving Perception</em>.
+          arXiv:2208.11434, 2022. <a href="https://arxiv.org/abs/2208.11434">Source primaire.</a>
+        </p>
+        <p id="ref-6"><a href="#ref-6" class="ref">[6]</a> Hai Wang et al.
+          <em>Sparse U-PDP: A Unified Multi-Task Framework for Panoptic Driving Perception</em>.
+          IEEE Transactions on Intelligent Transportation Systems, 2023.
+          <a href="https://doi.org/10.1109/TITS.2023.3273286">Source primaire.</a>
         </p>
       </section>
     </main>
