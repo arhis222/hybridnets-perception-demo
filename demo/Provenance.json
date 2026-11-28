@@ -1,0 +1,92 @@
+{
+  "modele": "HybridNets v1.0",
+  "source": "https://github.com/datvuthanh/HybridNets",
+  "article": "https://arxiv.org/abs/2203.09035",
+  "checkpoint_sha256": "b11271048773051c54a3adbc2586fe2b395f9feb72c641a4fb45ce1761c2678e",
+  "date_verification": "2026-11-12",
+  "calcul": "CPU / FP32 / lot 1 / mode évaluation",
+  "config": "model/HybridNets/projects/bdd100k.yml",
+  "dimensions_reseau": [
+    1,
+    3,
+    384,
+    640
+  ],
+  "scenes": [
+    {
+      "fichier": "scenes/1.jpg",
+      "source": "https://github.com/datvuthanh/HybridNets/blob/main/demo/image/1.jpg",
+      "sha256": "bd9f6b01e03c4d21516237e68e8241b41dd47010f100f6262a8012c49d70fd06"
+    },
+    {
+      "fichier": "scenes/2.jpg",
+      "source": "https://github.com/datvuthanh/HybridNets/blob/main/demo/image/2.jpg",
+      "sha256": "1cef54e8e3bfc012c4c25d6493d83abfae086f09a908879f890218637c9e6ba3"
+    },
+    {
+      "fichier": "scenes/3.jpg",
+      "source": "https://github.com/datvuthanh/HybridNets/blob/main/demo/image/3.jpg",
+      "sha256": "1f4a26905c77f43c9c6f24b903b030aea639d61be05088dd05717acfc0e34cb4"
+    }
+  ],
+  "nms_iou": 0.3,
+  "mesure_comparative": "Fraction des pixels dont la classe prédite change entre originale et transformation ; sans vérité terrain",
+  "precision_mesuree": false,
+  "dependencies": "requirements.txt",
+  "environnement": {
+    "python": "3.14.7",
+    "systeme": "Darwin 27.2",
+    "architecture": "arm64",
+    "versions": {
+      "torch": "2.15.0",
+      "torchvision": "0.29.2",
+      "numpy": "2.5.4",
+      "opencv-python-headless": "5.0.0.93",
+      "timm": "0.5.4",
+      "efficientnet_pytorch": "0.7.1",
+      "PyYAML": "6.0.3"
+    }
+  },
+  "checkpoint_local": "model/hybridnets.pth",
+  "parcours_principal": {
+    "scene": "1",
+    "conditions": [
+      {
+        "nom": "originale",
+        "brightness": 1,
+        "blur": 0,
+        "confidence": 0.25
+      },
+      {
+        "nom": "flou",
+        "brightness": 1,
+        "blur": 10,
+        "confidence": 0.25
+      },
+      {
+        "nom": "seuil",
+        "brightness": 1,
+        "blur": 10,
+        "confidence": 0.7
+      },
+      {
+        "nom": "sombre",
+        "brightness": 0.35,
+        "blur": 0,
+        "confidence": 0.25
+      }
+    ],
+    "gaussien": "noyau 2k+1 ; sigma k/2 ; désactivé si k=0"
+  },
+  "classes_segmentation": {
+    "0": "fond",
+    "1": "route",
+    "2": "lignes"
+  },
+  "couleurs_affichage": {
+    "route": "#4de0c2",
+    "lignes": "#ff9f6a",
+    "boites": "#f3f1b7"
+  },
+  "sorties_enregistrees": "precomputed.js : originale, sombre et floue, scène 1, confiance 0.25"
+}

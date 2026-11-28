@@ -1,0 +1,690 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>VT2026 HybridNets · Fiche de synthèse</title>
+    <style>
+      body {
+        margin: 0;
+        background: #f8f9fa;
+        color: #202122;
+        font:
+          17px/1.65 Arial,
+          sans-serif;
+      }
+      main {
+        background: white;
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 36px 60px 70px;
+        border-left: 1px solid #a7d7f9;
+        min-height: 100vh;
+      }
+      a {
+        color: #36c;
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      h1,
+      h2 {
+        font-family: Georgia, serif;
+        font-weight: normal;
+        border-bottom: 1px solid #a2a9b1;
+        line-height: 1.25;
+      }
+      h1 {
+        font-size: 34px;
+        margin: 18px 0 8px;
+      }
+      h2 {
+        font-size: 27px;
+        padding-bottom: 6px;
+        margin-top: 38px;
+      }
+      h3 {
+        font-size: 20px;
+      }
+      p {
+        margin: 14px 0;
+      }
+      header {
+        font-size: 14px;
+        color: #54595d;
+      }
+      .subtitle {
+        font-size: 19px;
+        color: #54595d;
+      }
+      .metadata,
+      .wikitable {
+        border-collapse: collapse;
+        margin: 20px 0;
+        background: #f8f9fa;
+      }
+      .metadata {
+        width: 100%;
+      }
+      .metadata th {
+        text-align: left;
+        width: 190px;
+      }
+      .metadata td,
+      .metadata th,
+      .wikitable td,
+      .wikitable th {
+        border: 1px solid #a2a9b1;
+        padding: 10px 14px;
+      }
+      .wikitable {
+        width: 100%;
+        font-variant-numeric: tabular-nums;
+      }
+      .wikitable thead {
+        background: #eaecf0;
+      }
+      .wikitable caption {
+        text-align: left;
+        font-weight: bold;
+        margin-bottom: 8px;
+      }
+      .toc {
+        background: #f8f9fa;
+        border: 1px solid #a2a9b1;
+        padding: 18px 25px;
+        display: table;
+        margin: 28px 0;
+      }
+      .toc ol {
+        padding-left: 24px;
+        margin-bottom: 0;
+      }
+      .toc li {
+        padding: 2px 0;
+      }
+      .ref {
+        font-size: 0.82em;
+        vertical-align: super;
+      }
+      blockquote {
+        margin: 24px 0;
+        padding: 14px 22px;
+        border-left: 4px solid #36c;
+        background: #f4f7fb;
+      }
+      figure {
+        margin: 28px 0;
+        border: 1px solid #c8ccd1;
+        padding: 8px;
+        background: #f8f9fa;
+      }
+      figure img {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+      figcaption,
+      .caption {
+        font-size: 14px;
+        color: #54595d;
+        margin: 8px 4px;
+      }
+      .figures {
+        display: flex;
+        gap: 18px;
+      }
+      .figures figure {
+        width: 50%;
+        margin: 0;
+      }
+      section {
+        scroll-margin-top: 15px;
+      }
+      footer {
+        font-size: 14px;
+        border-top: 1px solid #a2a9b1;
+        margin-top: 40px;
+        padding-top: 18px;
+      }
+      @media (max-width: 700px) {
+        main {
+          padding: 20px;
+        }
+        h1 {
+          font-size: 28px;
+        }
+        .figures {
+          display: block;
+        }
+        .figures figure {
+          width: auto;
+        }
+        .metadata th {
+          width: auto;
+        }
+        .wikitable {
+          font-size: 14px;
+        }
+        .wikitable td,
+        .wikitable th {
+          padding: 5px;
+        }
+      }
+      @media print {
+        body {
+          background: white;
+        }
+        main {
+          border: 0;
+          padding: 0;
+        }
+        .toc {
+          display: none;
+        }
+        a {
+          color: #202122;
+        }
+        h2 {
+          break-after: avoid;
+        }
+        figure,
+        table {
+          break-inside: avoid;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      a,
+      td,
+      th,
+      p {
+        overflow-wrap: anywhere;
+      }
+      .wikitable {
+        table-layout: fixed;
+      }
+      @media (max-width: 700px) {
+        .metadata th {
+          width: 110px;
+          white-space: nowrap;
+          overflow-wrap: normal;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <a href="https://air.imag.fr/index.php/VT2026">AIR · VT2026</a> / Fiche
+        de synthèse
+      </header>
+      <h1>Apprentissage multitâche pour la perception en conduite autonome</h1>
+      <p class="subtitle">Étude de cas HybridNets · Fiche de synthèse VT2026</p>
+      <table class="metadata">
+        <tr>
+          <th>Auteurs</th>
+          <td>Arhan UNAY et Adam TAWFIK</td>
+        </tr>
+        <tr>
+          <th>Contacts</th>
+          <td><a href="mailto:arhanyo@gmail.com">arhanyo@gmail.com</a> · <a href="mailto:adamtawfik2@gmail.com">adamtawfik2@gmail.com</a></td>
+        </tr>
+        <tr>
+          <th>Formation</th>
+          <td>
+            Polytech Grenoble · INFO5 · Veille technologique et stratégique
+          </td>
+        </tr>
+        <tr>
+          <th>Enseignant</th>
+          <td>Didier Donsez</td>
+        </tr>
+        <tr>
+          <th>Séance</th>
+          <td>30 novembre 2026</td>
+        </tr>
+      </table>
+      <p>
+        <a href="../presentation/VT2026_HybridNets.pdf">Présentation PDF</a> ·
+        <a href="../demo/index.html">Démonstration hors ligne</a> ·
+        <a href="Page_AIR.mediawiki">Source MediaWiki</a>
+      </p>
+      <nav class="toc" aria-label="Sommaire">
+        <strong>Sommaire</strong>
+        <ol>
+          <li><a href="#section-1">Résumé</a></li>
+          <li><a href="#section-2">Abstract</a></li>
+          <li><a href="#section-3">Problème et périmètre</a></li>
+          <li>
+            <a href="#section-4">Principes de l’apprentissage multitâche</a>
+          </li>
+          <li>
+            <a href="#section-5">Architecture et apprentissage de HybridNets</a>
+          </li>
+          <li><a href="#section-6">Données et métriques</a></li>
+          <li>
+            <a href="#section-7">Lecture critique des résultats publiés</a>
+          </li>
+          <li><a href="#section-8">Alternatives, acteurs et déploiement</a></li>
+          <li>
+            <a href="#section-9">Démonstration et portée des observations</a>
+          </li>
+          <li><a href="#section-10">Limites et conclusion</a></li>
+          <li><a href="#section-11">Références commentées</a></li>
+        </ol>
+      </nav>
+      <section id="section-1">
+        <h2>Résumé</h2>
+        <p>
+          La perception routière doit localiser les objets, segmenter la zone
+          praticable et identifier les lignes de voie avec des ressources de
+          calcul limitées. Cette synthèse examine le partage de représentations
+          entre ces tâches à travers HybridNets. Nous décrivons l’extraction de
+          caractéristiques, la fusion multi-échelle et les sorties spécialisées.
+          Nous discutons les résultats publiés sur BDD100K et les comparons à
+          ceux rapportés pour YOLOP, sans les assimiler à une reproduction
+          expérimentale. Le parcours principal compare des inférences locales
+          sur une image originale, assombrie ou floutée ; deux autres scènes
+          restent disponibles pour l’exploration. L’analyse souligne les
+          conflits entre tâches, le changement de domaine et l’importance d’une
+          évaluation distincte de chaque sortie.
+        </p>
+        <p>
+          <strong>Mots-clés :</strong> apprentissage multitâche, perception
+          routière, HybridNets, segmentation, BDD100K, systèmes embarqués.
+        </p>
+      </section>
+      <section id="section-2">
+        <h2>Abstract</h2>
+        <p>
+          Road perception must detect objects, segment drivable areas and
+          identify lane markings under limited computational resources. This
+          review examines representation sharing across these tasks through
+          HybridNets. We describe feature extraction, multiscale fusion and
+          specialized prediction heads. We discuss published BDD100K results
+          alongside reported YOLOP results, without treating them as an
+          independent experimental reproduction. The main demonstration compares
+          local inference on an original image and darkened or blurred variants,
+          with two additional scenes available for exploration. Our analysis
+          highlights competing task objectives, domain shift and the need to
+          evaluate each output separately. Shared computation offers an
+          engineering trade-off whose value depends on task requirements,
+          deployment hardware and the operational domain.
+        </p>
+        <p>
+          <strong>Keywords:</strong> multi-task learning, road perception,
+          HybridNets, segmentation, BDD100K, embedded systems.
+        </p>
+      </section>
+      <section id="section-3">
+        <h2>Problème et périmètre</h2>
+        <blockquote>
+          <strong>Question étudiée</strong><br />Dans quelles conditions un
+          réseau partagé pour les objets, la route et les lignes constitue-t-il
+          un meilleur compromis que plusieurs modèles spécialisés ?
+        </blockquote>
+        <p>
+          Une caméra embarquée observe simultanément des véhicules, des surfaces
+          routières et des marquages. Un système de perception doit transformer
+          cette observation en informations utilisables malgré un budget de
+          calcul contraint. Trois réseaux indépendants peuvent traiter les
+          tâches séparément, mais risquent de répéter une partie de l’extraction
+          des caractéristiques. Un réseau multitâche partage au contraire des
+          paramètres avant de produire des sorties spécialisées. La question de
+          cette veille est la suivante : dans quelles conditions ce partage
+          représente-t-il un meilleur compromis que des modèles séparés ?
+        </p>
+        <p>
+          HybridNets, présenté en 2022 par Dat Vu, Bao Ngo et Hung Phan,
+          constitue un exemple public documenté de cette approche [1, 2]. Il
+          traite la détection d’objets routiers, la segmentation de la zone
+          praticable et la détection des lignes de voie. Son périmètre reste la
+          perception. La planification d’une trajectoire et la commande du
+          véhicule nécessitent d’autres fonctions. Le qualificatif « end-to-end
+          » désigne ici l’apprentissage du réseau de perception, et ne prouve
+          pas l’existence d’une politique complète reliant les pixels aux
+          actions de conduite.
+        </p>
+      </section>
+      <section id="section-4">
+        <h2>Principes de l’apprentissage multitâche</h2>
+        <p>
+          Dans un partage dur des paramètres, plusieurs tâches utilisent un
+          extracteur commun. Les caractéristiques intermédiaires peuvent
+          représenter des contours, des textures ou des structures utiles à
+          plusieurs objectifs. Des branches spécialisées traduisent ensuite
+          cette représentation en boîtes ou en masques. La détection indique la
+          localisation d’un objet et sa classe. La segmentation attribue une
+          catégorie aux pixels, ce qui permet de représenter une surface ou des
+          lignes.
+        </p>
+        <p>
+          Le partage peut économiser des opérations et de la mémoire. Il peut
+          aussi apporter une régularisation lorsque les tâches exploitent des
+          indices complémentaires. Ces avantages constituent toutefois des
+          possibilités à vérifier. Des objectifs incompatibles peuvent produire
+          un transfert négatif : une tâche se dégrade parce que les paramètres
+          communs favorisent une autre tâche. Le choix du périmètre partagé
+          influence donc autant l’apprentissage que le déploiement. Le modèle
+          unique couple également les évolutions : modifier la branche de
+          détection peut exiger une nouvelle validation des segmentations.
+        </p>
+      </section>
+      <section id="section-5">
+        <h2>Architecture et apprentissage de HybridNets</h2>
+        <p>
+          HybridNets associe un extracteur de la famille EfficientNet à une
+          fusion multi-échelle de type BiFPN pondéré [1, 2]. Plusieurs
+          résolutions permettent de combiner contexte et détails spatiaux. Ce
+          point est important pour la conduite : une voiture éloignée peut
+          occuper peu de pixels, alors que la chaussée s’étend sur une grande
+          partie de l’image. Le BiFPN échange des informations entre niveaux
+          dans les deux directions et apprend la contribution des
+          caractéristiques fusionnées. Des têtes spécialisées produisent ensuite
+          les prédictions.
+        </p>
+        <p>
+          La détection repose sur des ancres et sur des sorties de
+          classification et de régression de boîtes. Les auteurs proposent une
+          adaptation automatique des ancres, des choix de têtes et une stratégie
+          d’apprentissage pour équilibrer le système. Les branches de
+          segmentation reconstruisent une prédiction dense. La configuration et
+          le checkpoint déterminent précisément les catégories disponibles : le
+          nom d’une tâche ne garantit pas la prise en charge de toutes les
+          classes imaginables.
+        </p>
+        <p>
+          L’objectif d’apprentissage combine plusieurs composantes. Une écriture
+          simplifiée est une somme pondérée des pertes de détection, de route et
+          de lignes. Cette formule pédagogique ne reproduit pas toutes les
+          composantes du code. Le déséquilibre entre fond et lignes fines
+          nécessite une attention particulière. Une diminution de la perte
+          totale ne suffit pas à établir que chaque tâche progresse. Il faut
+          suivre les métriques séparément et réaliser des ablations pour isoler
+          les contributions de l’architecture ou de l’entraînement.
+        </p>
+        <figure>
+          <img
+            src="illustrations/VT2026_HybridNets_Architecture.jpg"
+            alt="Architecture HybridNets : extracteur, BiFPN et sorties"
+          />
+          <figcaption>
+            Architecture publiée par les auteurs de HybridNets [1, 2].
+          </figcaption>
+        </figure>
+      </section>
+      <section id="section-6">
+        <h2>Données et métriques</h2>
+        <p>
+          BDD100K rassemble cent mille vidéos de conduite dans son ensemble
+          global et propose plusieurs tâches annotées
+          <a href="#ref-4" class="ref">[4]</a>. La diversité des lieux, des
+          conditions lumineuses et de la météo constitue un intérêt pour l’étude
+          de la généralisation. Les annotations et sous-ensembles diffèrent
+          cependant selon les tâches. Il serait incorrect d’en déduire que
+          chaque expérience utilise toutes les vidéos avec toutes les
+          annotations.
+        </p>
+        <p>
+          La détection et la segmentation exigent des métriques distinctes.
+          L’intersection sur union, ou IoU, compare le recouvrement d’une
+          prédiction et d’une référence. Pour les objets, une règle
+          d’appariement et un seuil IoU interviennent dans le calcul de la
+          précision moyenne. Une mAP à 0,5 n’équivaut pas à une moyenne sur
+          plusieurs seuils. Pour les masques, la moyenne dépend des classes
+          retenues. Une bonne proportion de pixels corrects peut dissimuler des
+          erreurs sur les lignes, qui occupent une petite partie de l’image.
+        </p>
+        <p>
+          La séparation des données doit aussi respecter les séquences. Des
+          images voisines d’une vidéo peuvent être presque identiques. Les
+          placer des deux côtés de la séparation apprentissage-test favorise une
+          estimation trompeuse. Une évaluation utile doit préciser les
+          partitions et examiner des sous-groupes, par exemple la nuit ou les
+          situations d’occultation, plutôt que s’appuyer uniquement sur un score
+          agrégé.
+        </p>
+      </section>
+      <section id="section-7">
+        <h2>Lecture critique des résultats publiés</h2>
+        <p>
+          Le tableau du dépôt HybridNets rapporte une mAP@0,5 de 77,3 % pour la
+          détection, contre 76,5 % pour YOLOP
+          <a href="#ref-2" class="ref">[2]</a>. Il indique 90,5 % de mIoU pour
+          la zone praticable, contre 91,5 %. Enfin, la colonne IoU des lignes
+          atteint 31,6 %, contre 26,2 %. Les écarts sont donc respectivement de
+          +0,8, −1,0 et +5,4 points. Ces valeurs constituent des résultats
+          publiés, pas des mesures effectuées par les auteurs de cette synthèse.
+          La dénomination des métriques des lignes varie entre certaines
+          présentations des sources : nous retenons explicitement ici la colonne
+          IoU du dépôt.
+        </p>
+        <p>
+          Cette comparaison montre un compromis entre tâches. Elle ne justifie
+          ni une moyenne des trois métriques ni l’affirmation que HybridNets
+          domine systématiquement. Sans harmonisation des configurations, des
+          partitions, des versions et de l’évaluation, les différences doivent
+          rester contextualisées. Le tableau ne fournit pas ici une estimation
+          de variabilité sur plusieurs entraînements. Une différence numérique
+          ne prouve donc pas à elle seule une supériorité statistiquement
+          robuste.
+        </p>
+        <table class="wikitable">
+          <caption>
+            Résultats publiés dans le tableau du dépôt HybridNets
+          </caption>
+          <thead>
+            <tr>
+              <th>Tâche et métrique (%)</th>
+              <th>YOLOP</th>
+              <th>HybridNets</th>
+              <th>Écart en points</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th>Détection, mAP@0,5</th>
+              <td>76,5</td>
+              <td>77,3</td>
+              <td>+0,8</td>
+            </tr>
+            <tr>
+              <th>Zone praticable, mIoU</th>
+              <td>91,5</td>
+              <td>90,5</td>
+              <td>−1,0</td>
+            </tr>
+            <tr>
+              <th>Lignes, IoU</th>
+              <td>26,2</td>
+              <td>31,6</td>
+              <td>+5,4</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="caption">
+          Source : dépôt officiel [2]. Ces scores ne proviennent pas de nos
+          trois essais.
+        </p>
+      </section>
+      <section id="section-8">
+        <h2>Alternatives, acteurs et déploiement</h2>
+        <p>
+          HybridNets est associé à FPT University
+          <a href="#ref-1" class="ref">[1]</a
+          ><a href="#ref-2" class="ref">[2]</a> ; YOLOP, porté par une équipe de
+          HUST, constitue une alternative multitâche proche
+          <a href="#ref-3" class="ref">[3]</a>. Le besoin visé est la perception
+          embarquée, notamment pour l’assistance à la conduite. Un assemblage de
+          spécialistes représente un second choix. Il peut dupliquer des
+          calculs, mais permet de modifier, dimensionner et valider les
+          composants plus indépendamment. Le choix dépend de la priorité donnée
+          à chaque tâche et des contraintes de maintenance. La disponibilité du
+          code et des poids réduit le coût d’expérimentation. Elle ne démontre
+          pas une utilisation industrielle de série.
+        </p>
+        <p>
+          Pour un système embarqué, la latence globale inclut la préparation de
+          l’image, le réseau et le post-traitement. Une mesure doit préciser le
+          processeur ou accélérateur, la résolution, la précision numérique, le
+          lot et les versions logicielles. Un échauffement, une synchronisation
+          de l’accélérateur et plusieurs répétitions évitent certains biais. Il
+          faut distinguer débit et latence et publier une dispersion. Réduire la
+          résolution ou quantifier peut modifier la qualité des petites
+          structures. En 2026, HybridNets reste ici un cas d’étude de 2022, sans
+          prétention de leadership actuel.
+        </p>
+      </section>
+      <section id="section-9">
+        <h2>Démonstration et portée des observations</h2>
+        <p>
+          Nous avons exécuté les poids publics sur CPU, en FP32, le 12 novembre
+          2026. Le parcours principal utilise l’image demo/image/1.jpg du dépôt,
+          conservée localement sous demo/scenes/1.jpg. Trois conditions
+          utilisent les mêmes seuils : image originale, intensités multipliées
+          par 0,35 et flou gaussien de noyau 21 × 21, avec sigma 5. Le seuil de
+          confiance vaut 0,25 et celui de suppression des boîtes 0,3. Le
+          manifeste demo/Provenance.json conserve la configuration et
+          l’empreinte SHA-256 du checkpoint ; demo/requirements.txt fixe les
+          versions. Les couleurs restent fixes entre les exécutions. Le
+          chargement ImageNet initial, inutile avant le checkpoint complet, a
+          été désactivé.
+        </p>
+        <p>
+          L’inspection de la version floue fait apparaître des boîtes dans la
+          région des arbres et modifie les scores des objets éloignés. Cette
+          observation justifie une vérification avec annotations, sans suffire à
+          calculer une précision. L’assombrissement conserve plusieurs
+          détections visibles. Il serait donc incorrect d’annoncer une
+          dégradation systématique sur ce seul exemple. Ces transformations
+          artificielles ne reproduisent pas toutes les propriétés d’une caméra
+          de nuit. La démo interactive permet de comparer les couches, de
+          modifier le seuil et de lire les scores. Les pixels reclassés mesurent
+          un désaccord entre prédictions, sans mesurer une erreur. Trois essais
+          enregistrés offrent un secours hors ligne.
+        </p>
+        <p>
+          Sans vérité terrain, une inspection visuelle ne produit ni mAP ni
+          mIoU. Une reproduction complète devrait conserver les versions, la
+          configuration, le checkpoint, les entrées et les sorties brutes. Notre
+          test de sensibilité compare une entrée originale à des versions
+          dégradées, mais un assombrissement numérique ne remplace pas un
+          véritable jeu de nuit. La démonstration vise une compréhension
+          vérifiable des sorties et de leurs limites, sans tirer de conclusion
+          quantitative à partir d’une sélection favorable d’images.
+        </p>
+        <figure>
+          <img
+            src="illustrations/VT2026_HybridNets_Original.jpg"
+            alt="Résultat de notre inférence sur l’image originale"
+          />
+          <figcaption>
+            Sortie calculée localement le 12 novembre 2026. Entrée et poids
+            issus du dépôt officiel [2]. Les couleurs ne représentent pas une
+            incertitude.
+          </figcaption>
+        </figure>
+        <div class="figures">
+          <figure>
+            <img
+              src="illustrations/VT2026_HybridNets_Sombre.jpg"
+              alt="Inférence sur l’image assombrie"
+            />
+            <figcaption>Intensité multipliée par 0,35.</figcaption>
+          </figure>
+          <figure>
+            <img
+              src="illustrations/VT2026_HybridNets_Flou.jpg"
+              alt="Inférence sur l’image floue"
+            />
+            <figcaption>Flou gaussien 21 × 21, σ = 5.</figcaption>
+          </figure>
+        </div>
+        <h3>Parcours de démonstration</h3>
+        <ol>
+          <li>Afficher l’entrée originale puis la prédiction.</li>
+          <li>Comparer les trois conditions avec les mêmes poids et seuils.</li>
+          <li>
+            Observer les zones ambiguës sans annoncer de précision mesurée.
+          </li>
+          <li>Ouvrir les exemples publiés en distinguant leur provenance.</li>
+        </ol>
+        <p>
+          <a href="../demo/index.html">Ouvrir la démonstration</a> ·
+          <a href="../demo/Provenance.json"
+            >Configuration et empreinte du checkpoint</a
+          >
+        </p>
+      </section>
+      <section id="section-10">
+        <h2>Limites et conclusion</h2>
+        <p>
+          Les occultations, les marquages effacés et le changement de domaine
+          menacent la généralisation. Les erreurs des branches peuvent être
+          corrélées par leur extracteur commun. Deux sorties cohérentes ne
+          constituent donc pas automatiquement deux confirmations indépendantes.
+          La perception doit en outre s’intégrer dans une architecture de
+          gestion des défaillances avant toute conclusion de sûreté.
+        </p>
+        <p>
+          HybridNets illustre un partage de calcul pertinent à examiner, avec
+          des gains publiés qui varient selon la tâche. Le choix exige un
+          benchmark commun et une validation liée au domaine d’utilisation. Une
+          suite raisonnable comparerait HybridNets, YOLOP et des spécialistes
+          dans les mêmes conditions, puis étudierait les cas difficiles. La
+          contribution de cette veille est une grille de décision et un
+          protocole critique, plutôt qu’une affirmation générale de supériorité.
+        </p>
+      </section>
+      <section id="section-11">
+        <h2>Références commentées</h2>
+        <p id="ref-1">
+          <a href="#ref-1" class="ref">[1]</a> Dat Vu, Bao Ngo, Hung Phan.
+          <em>HybridNets: End-to-End Perception Network</em>. Prépublication
+          arXiv:2203.09035, 2022. DOI : 10.48550/arXiv.2203.09035.
+          <a href="https://arxiv.org/abs/2203.09035"
+            >https://arxiv.org/abs/2203.09035.</a
+          >
+          Source primaire pour l’architecture, les contributions et les limites
+          du périmètre annoncé.
+        </p>
+        <p id="ref-2">
+          <a href="#ref-2" class="ref">[2]</a> datvuthanh/HybridNets.
+          <em>Dépôt officiel de code, documentation, poids et figures</em>.
+          <a href="https://github.com/datvuthanh/HybridNets"
+            >https://github.com/datvuthanh/HybridNets.</a
+          >
+          Consulté le 12 novembre 2026. Source des commandes de démonstration et
+          des colonnes de résultats reprises. Le code utilise une licence MIT,
+          les droits des données restent distincts.
+        </p>
+        <p id="ref-3">
+          <a href="#ref-3" class="ref">[3]</a> Dong Wu et al.
+          <em>YOLOP: You Only Look Once for Panoptic Driving Perception</em>.
+          Documentation et implémentation officielle :
+          <a href="https://github.com/hustvl/YOLOP"
+            >https://github.com/hustvl/YOLOP.</a
+          >
+          Consulté le 12 novembre 2026. Alternative proche pour comparer les
+          choix multitâches. Les comparaisons numériques de cette synthèse
+          proviennent du tableau <a href="#ref-2" class="ref">[2]</a>.
+        </p>
+        <p id="ref-4">
+          <a href="#ref-4" class="ref">[4]</a> Fisher Yu et al.
+          <em
+            >BDD100K: A Diverse Driving Dataset for Heterogeneous Multitask
+            Learning</em
+          >. CVPR, 2020, p. 2636–2645.
+          <a
+            href="https://openaccess.thecvf.com/content_CVPR_2020/html/Yu_BDD100K_A_Diverse_Driving_Dataset_for_Heterogeneous_Multitask_Learning_CVPR_2020_paper.html"
+            >https://openaccess.thecvf.com/content_CVPR_2020/html/Yu_BDD100K_A_Diverse_Driving_Dataset_for_Heterogeneous_Multitask_Learning_CVPR_2020_paper.html.</a
+          >
+          Référence pour le périmètre du jeu et la diversité des tâches.
+        </p>
+      </section>
+    </main>
+  </body>
+</html>

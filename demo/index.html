@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f4f6f9">
+  <title>HybridNets — Laboratoire de perception</title>
+  <link rel="stylesheet" href="style.css?v=4">
+</head>
+<body>
+  <svg class="icon-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m9 5 10 7-10 7z"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M4 16v5h16v-5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2 8M3 3v7h7"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-11v1"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16M8 3v6m8 0v6M10 15v6"/></symbol>
+  </defs></svg>
+  <a class="skip-link" href="#workspace">Accéder aux résultats</a>
+  <header class="app-header">
+    <a class="brand" href="index.html" aria-label="HybridNets, accueil"><span class="brand-mark">H<span>N</span></span><span class="brand-name">HybridNets<span>Laboratoire de perception</span></span></a>
+    <div class="header-actions">
+      <span id="connection" class="connection" role="status"><span class="connection-dot"></span><span id="mode">Connexion…</span></span>
+      <button id="protocol" class="button button-ghost protocol-button"><svg class="icon"><use href="#i-info"/></svg>Protocole</button>
+      <button id="present" class="button button-outline"><svg class="icon"><use href="#i-expand"/></svg><span>Mode présentation</span></button>
+    </div>
+  </header>
+  <div id="offline-banner" class="notice" hidden><span><strong>Mode consultation.</strong> Trois essais enregistrés sont disponibles. Lancez <code>Lancer_demo.command</code> pour les réglages libres.</span><button id="reconnect" class="button button-small">Reconnecter</button></div>
+  <main class="app-layout">
+    <aside class="configuration" aria-label="Configuration de l’expérience">
+      <div class="sidebar-heading"><svg class="icon"><use href="#i-sliders"/></svg><h2>Configuration</h2></div>
+      <section class="control-section scene-section">
+        <h3>Scène d’observation</h3>
+        <div class="scene-picker" role="group" aria-label="Choisir une scène">
+          <button class="scene-button is-active" data-scene="1" aria-pressed="true" aria-label="Scène 1, rue résidentielle"><img src="scenes/1.jpg" alt="" loading="eager"><span>01 <svg class="icon"><use href="#i-check"/></svg></span></button>
+          <button class="scene-button" data-scene="2" aria-pressed="false" aria-label="Scène 2, rue de nuit"><img src="scenes/2.jpg" alt="" loading="lazy"><span>02 <svg class="icon"><use href="#i-check"/></svg></span></button>
+          <button class="scene-button" data-scene="3" aria-pressed="false" aria-label="Scène 3, circulation au crépuscule"><img src="scenes/3.jpg" alt="" loading="lazy"><span>03 <svg class="icon"><use href="#i-check"/></svg></span></button>
+        </div>
+        <p id="scene-name" class="scene-name">Rue résidentielle <span>Scène 01 / 03</span></p>
+      </section>
+      <section class="control-section">
+        <div class="section-heading"><h3>Transformations</h3><span class="small-label">Entrée du réseau</span></div>
+        <div class="slider-control"><label for="brightness">Luminosité</label><output id="brightness-value" for="brightness">100 %</output><input id="brightness" type="range" min="15" max="150" step="5" value="100"><div class="range-ends"><span>15 %</span><span>150 %</span></div></div>
+        <div class="slider-control"><label for="blur">Flou gaussien</label><output id="blur-value" for="blur">Désactivé</output><input id="blur" type="range" min="0" max="10" step="1" value="0"><div class="range-ends"><span>Aucun</span><span>Fort</span></div></div>
+        <div class="preset-list" role="group" aria-label="Expériences prédéfinies"><button data-preset="original" class="preset is-active">Originale</button><button data-preset="sombre" class="preset">Sombre</button><button data-preset="flou" class="preset">Floue</button></div>
+      </section>
+      <section class="control-section detector-section">
+        <div class="section-heading"><h3>Filtrage des véhicules</h3></div>
+        <div class="slider-control"><label for="confidence">Seuil de confiance</label><output id="confidence-value" for="confidence">0,25</output><input id="confidence" type="range" min="10" max="90" step="5" value="25"><div class="range-ends"><span>Plus de boîtes</span><span>Plus sélectif</span></div></div>
+        <p class="control-help">Le seuil filtre les boîtes. Les masques de route et de lignes restent identiques.</p>
+      </section>
+      <div class="apply-section"><button id="run" class="button button-primary"><svg class="icon run-icon"><use href="#i-play"/></svg><span id="run-label">Appliquer les réglages</span><span class="spinner" aria-hidden="true"></span></button><div class="apply-meta"><span id="draft-status">Réglages appliqués</span><button id="reset" class="text-button"><svg class="icon"><use href="#i-reset"/></svg>Rétablir</button></div></div>
+      <div class="sidebar-footer"><span class="model-symbol">HN</span><p>Modèle public préentraîné<span>HybridNets v1.0 · CPU / FP32</span></p></div>
+    </aside>
+    <section class="workspace" id="workspace" tabindex="-1">
+      <div class="workspace-heading"><div><p class="eyebrow">PERCEPTION MULTITÂCHE</p><h1>Un réseau, plusieurs observations.</h1><p class="workspace-subtitle">Comparer les véhicules, la surface praticable et les lignes de voie.</p></div><span id="experiment-id" class="experiment-id">ESSAI 01</span></div>
+      <div class="workspace-toolbar">
+        <div class="view-switch" role="group" aria-label="Disposition des images"><button id="view-split" aria-pressed="true" class="is-active">Côte à côte</button><button id="view-wipe" aria-pressed="false">Balayage</button></div>
+        <div class="layer-controls" role="group" aria-label="Couches de prédiction"><label><input id="objects" type="checkbox" checked><span class="layer-chip"><i class="legend-dot objects-dot"></i>Véhicules</span></label><label><input id="road" type="checkbox" checked><span class="layer-chip"><i class="legend-dot road-dot"></i>Route</span></label><label><input id="lane" type="checkbox" checked><span class="layer-chip"><i class="legend-dot lane-dot"></i>Lignes</span></label></div>
+        <div class="zoom-control"><label for="zoom">Zoom</label><input id="zoom" type="range" min="1" max="3" step="0.25" value="1"><output id="zoom-value">×1,0</output><button id="view-reset" class="icon-button" aria-label="Rétablir le cadrage complet" title="Vue complète"><svg class="icon"><use href="#i-reset"/></svg></button></div>
+      </div>
+      <div class="workbench" id="workbench" aria-busy="true">
+        <div class="comparison" id="comparison">
+          <article class="image-panel"><div class="panel-heading"><div><span class="panel-kicker">IMAGE ORIGINALE</span><h2>Référence</h2></div><span id="baseline-label" class="image-meta">Scène 01 · seuil 0,25</span></div><div class="canvas-frame"><canvas id="baseline" tabindex="0" aria-label="Prédiction sur l’image originale. Cliquer dans une boîte pour l’examiner."></canvas><span class="canvas-tag">Référence</span></div><div class="panel-metrics"><div><strong id="base-count">—</strong><span>véhicules prédits</span></div><div><strong id="base-road">—</strong><span>pixels de route</span></div><div><strong id="base-lane">—</strong><span>pixels de lignes</span></div></div></article>
+          <article class="image-panel"><div class="panel-heading"><div><span class="panel-kicker">IMAGE TRANSFORMÉE</span><h2>Expérience</h2></div><span id="variant-label" class="image-meta">Initialisation…</span></div><div class="canvas-frame"><canvas id="variant" tabindex="0" aria-label="Prédiction sur l’image transformée. Cliquer dans une boîte pour l’examiner."></canvas><span class="canvas-tag experiment-tag">Expérience</span><span id="stale-indicator" class="stale-indicator" hidden>Dernier résultat · réglages non appliqués</span></div><div class="panel-metrics"><div><strong id="var-count">—</strong><span>véhicules prédits</span></div><div><strong id="var-road">—</strong><span>pixels de route</span></div><div><strong id="var-lane">—</strong><span>pixels de lignes</span></div></div></article>
+        </div>
+        <div id="wipe-panel" class="wipe-panel" hidden><div class="panel-heading"><div><span class="panel-kicker">COMPARAISON ALIGNÉE</span><h2>La même scène, avant et après transformation</h2></div><span class="image-meta">Déplacer le séparateur</span></div><div class="wipe-frame"><canvas id="wipe" aria-label="Comparaison par balayage entre référence et expérience"></canvas><span class="canvas-tag">Référence</span><span class="canvas-tag wipe-experiment-tag">Expérience</span><div id="wipe-line" class="wipe-line" aria-hidden="true"><span>‹ ›</span></div><input id="wipe-position" type="range" min="0" max="100" step="1" value="50" aria-label="Position du séparateur de comparaison"></div><p class="wipe-caption">Le cadrage et les couches sont synchronisés. Les indicateurs portent toujours sur l’image entière.</p></div>
+        <div id="loading-overlay" class="loading-overlay"><span class="spinner"></span><strong id="loading-label">Préparation de la comparaison…</strong></div>
+      </div>
+      <div class="result-band"><div class="change-metric"><span class="delta-symbol">Δ</span><div><strong id="changed">—</strong><span>pixels reclassés</span></div></div><p>Part des pixels dont la classe prédite change entre les deux images.<br><span>Une mesure de sensibilité, sans annotation de référence.</span></p><button id="indicators-info" class="icon-button" aria-label="Comprendre les indicateurs"><svg class="icon"><use href="#i-info"/></svg></button><div class="result-band-end"><span id="count-delta">—</span><span>variation du nombre de boîtes</span></div></div>
+      <div class="result-status"><span id="status-dot" class="status-dot"></span><p id="status" role="status" aria-live="polite">Chargement du modèle…</p><button id="retry" class="text-button" hidden>Réessayer</button><button id="use-saved" class="text-button" hidden>Utiliser les essais enregistrés</button></div>
+      <div class="inspection" id="inspection"><span class="inspection-icon">⌖</span><div><strong id="inspect-title">Examiner une prédiction</strong><p id="inspect">Cliquer sur une boîte pour lire son score. Après un zoom, faire glisser une image déplace les deux vues.</p></div><span id="inspect-score" class="inspect-score" hidden></span><button id="clear-selection" class="icon-button" aria-label="Effacer la sélection" hidden><svg class="icon"><use href="#i-close"/></svg></button></div>
+      <section class="guided" aria-label="Parcours de présentation"><div class="guided-heading"><div><p class="eyebrow">PARCOURS GUIDÉ · 5 MINUTES</p><h2 id="step-title">Identifier les trois sorties</h2><p id="step-description">Partir de l’originale. Masquer et afficher chaque couche pour expliquer son rôle.</p></div><div class="guide-navigation"><button id="step-prev" class="icon-button" aria-label="Étape précédente"><svg class="icon backwards"><use href="#i-arrow"/></svg></button><span id="step-counter">01 / 05</span><button id="step-next" class="button button-dark">Étape suivante<svg class="icon"><use href="#i-arrow"/></svg></button></div></div><div class="step-list" role="group" aria-label="Étapes du parcours"><button data-step="0" aria-current="step"><span>01</span>Originale</button><button data-step="1"><span>02</span>Flou</button><button data-step="2"><span>03</span>Seuil</button><button data-step="3"><span>04</span>Sombre</button><button data-step="4"><span>05</span>Bilan</button></div></section>
+      <section class="history" id="history" hidden><div class="section-heading"><h2>Essais récents</h2><span>Rejouer une configuration</span></div><div id="history-list" class="history-list"></div></section>
+      <footer class="workspace-footer"><p>Prédictions du modèle, sans mAP ni validation de sûreté.</p><div><button id="export" class="text-button" disabled><svg class="icon"><use href="#i-download"/></svg>Exporter le relevé</button><button id="sources" class="text-button">Méthode et sources</button></div></footer>
+    </section>
+  </main>
+  <div id="presentation-bar" class="presentation-bar" hidden><span class="presentation-label"><i class="connection-dot"></i>PRÉSENTATION</span><button id="timer" class="text-button" aria-label="Démarrer ou mettre en pause le chronomètre"><span id="timer-value">00:00</span><span id="timer-state">Démarrer</span></button><button id="timer-reset" class="icon-button" aria-label="Remettre le chronomètre à zéro" title="Remettre à zéro"><svg class="icon"><use href="#i-reset"/></svg></button><span>Objectif · 05:00</span><button id="fullscreen" class="text-button"><svg class="icon"><use href="#i-expand"/></svg>Plein écran</button><button id="exit-presentation" class="text-button"><svg class="icon"><use href="#i-close"/></svg>Quitter <kbd>Échap</kbd></button></div>
+  <dialog id="protocol-dialog" aria-labelledby="protocol-title"><div class="dialog-heading"><div><p class="eyebrow">PROTOCOLE EXPÉRIMENTAL</p><h2 id="protocol-title">Comprendre ce qui est affiché</h2></div><button id="close-protocol" class="icon-button" aria-label="Fermer le protocole"><svg class="icon"><use href="#i-close"/></svg></button></div><div class="dialog-body"><h3>Un modèle public, exécuté localement</h3><p>HybridNets v1.0, préentraîné, fonctionne en CPU / FP32 avec un lot de 1. Dans ce checkpoint, la classe « car » regroupe des véhicules. Les images proviennent du dossier de démonstration officiel.</p><dl><div><dt>Véhicules prédits</dt><dd>Boîtes conservées après filtrage. Leur nombre ne mesure pas les objets correctement reconnus.</dd></div><div><dt>Pixels de route et de lignes</dt><dd>Fraction de l’image attribuée à chaque classe. Ces valeurs ne sont pas des IoU.</dd></div><div><dt>Pixels reclassés</dt><dd>Fraction des pixels dont la classe change entre deux prédictions. Une différence ne prouve pas une erreur.</dd></div><div><dt>Score d’une boîte</dt><dd>Score du détecteur, sans garantie de calibration ou de sûreté.</dd></div></dl><h3>Conditions conservées</h3><p>Les deux vues utilisent la même scène, les mêmes poids et le même seuil de confiance. Le seuil de suppression IoU vaut 0,30. La luminosité multiplie les intensités. Le flou utilise un noyau 2k+1 et σ=k/2. L’assombrissement ne reproduit pas tous les phénomènes d’une caméra de nuit.</p><p id="timing-detail">Les durées réseau sont des observations ponctuelles, hors préparation et affichage. Un résultat peut être réutilisé en mémoire.</p><h3>Sources</h3><p><a href="https://arxiv.org/abs/2203.09035" target="_blank" rel="noopener">Vu, Ngo et Phan · HybridNets (2022)</a><br><a href="https://github.com/datvuthanh/HybridNets" target="_blank" rel="noopener">Dépôt officiel · code, poids et images</a></p><p class="dialog-footnote">VT2026 · Arhan UNAY et Adam TAWFIK. Les couleurs désignent des classes, pas une incertitude.</p></div></dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <script src="precomputed.js"></script>
+  <script src="app.js?v=4"></script>
+</body>
+</html>
