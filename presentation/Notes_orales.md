@@ -146,25 +146,25 @@ Sources :  https://arxiv.org/abs/2203.09035 ; https://github.com/datvuthanh/Hybr
 
 Adam · durée cible 45 s
 
-Nous utilisons la même scène dans trois conditions, avec les mêmes poids et seuils. L’original sert de référence ; la deuxième image est assombrie à 35 % de son intensité ; la troisième subit un flou gaussien de noyau 21 × 21 et de sigma 5. Nous observons ainsi les changements de sorties sur une scène contrôlée. L’assombrissement ne reproduit pas le bruit ni les reflets d’une caméra de nuit ; une évaluation générale demanderait davantage de scènes annotées.
+Nous utilisons la même scène dans trois conditions, avec les mêmes poids et seuils. L’original sert de référence ; la deuxième image est assombrie à 35 % de son intensité ; la troisième subit un flou gaussien de noyau 21 × 21 et de sigma 5. Nous observons ainsi les changements de sorties sur une scène contrôlée. L’assombrissement ne reproduit pas le bruit ni les reflets d’une caméra de nuit ; une évaluation générale demanderait davantage de scènes annotées. Arhan va maintenant piloter la démonstration.
 
 Sources : https://arxiv.org/abs/2203.09035 ; https://github.com/datvuthanh/HybridNets ; https://github.com/hustvl/YOLOP ; https://openaccess.thecvf.com/content_CVPR_2020/html/Yu_BDD100K_A_Diverse_Driving_Dataset_for_Heterogeneous_Multitask_Learning_CVPR_2020_paper.html
 
 ## Diapositive 19
 
-Adam · durée cible 300 s
+Arhan et Adam · durée cible 300 s (Arhan 120 s, Adam 180 s)
 
-Préparation avant le cours : lancer Lancer_demo.command, attendre le modèle local, puis ouvrir « Mode présentation ». Le parcours principal utilise la scène 01. Démarrer le chronomètre. Les deux autres scènes servent uniquement à une exploration si le temps le permet.
+Préparation avant le cours : Arhan lance Lancer_demo.command, attend « Modèle local connecté », puis ouvre « Mode présentation ». Après la transition d’Adam, Arhan prend la souris et démarre le chronomètre. Arhan parle pendant les deux premières minutes ; Adam reprend à l’étape Seuil et parle jusqu’au retour au diaporama. Arhan garde la souris et effectue les actions demandées par Adam. Le parcours principal utilise la scène 01. Les deux autres scènes servent uniquement à une exploration si le temps le permet.
 
-0:00–1:00 · Originale. « Ces sorties viennent du checkpoint public de HybridNets, exécuté ici sur CPU. Nous conservons les poids. La couleur turquoise représente les pixels de route, l’orange les lignes et les rectangles les véhicules prédits. » Activer puis masquer chaque couche. Montrer une boîte : « Son score n’est pas une garantie de justesse. Pour mesurer une précision, il faudrait des annotations. »
+0:00–1:00 · Arhan · Originale. « Ces sorties viennent du checkpoint public de HybridNets, exécuté ici sur CPU. Nous conservons les poids. La couleur turquoise représente les pixels de route, l’orange les lignes et les rectangles les véhicules prédits. » Activer puis masquer chaque couche. Montrer une boîte : « Son score n’est pas une garantie de justesse. Pour mesurer une précision, il faudrait des annotations. »
 
-1:00–2:00 · Étape Flou. Cliquer sur « Étape suivante ». « Nous appliquons un flou de 21 par 21, avec sigma 5. La scène et les poids restent identiques. Regardons les véhicules éloignés et la région des arbres. Les boîtes et leurs scores changent. » Passer brièvement en « Balayage » et déplacer le séparateur. Revenir à « Côte à côte ».
+1:00–2:00 · Arhan · Étape Flou. Cliquer sur « Étape suivante ». « Nous appliquons un flou de 21 par 21, avec sigma 5. La scène et les poids restent identiques. Regardons les véhicules éloignés et la région des arbres. Les boîtes et leurs scores changent. » Passer brièvement en « Balayage » et déplacer le séparateur. Revenir à « Côte à côte ». Passer la parole à Adam.
 
-2:00–3:00 · Étape Seuil. « Nous montons maintenant le seuil de 0,25 à 0,70. Les boîtes moins bien notées disparaissent. Les masques restent identiques : ce réglage filtre la détection, sans changer la segmentation. Le nombre de boîtes mesure des prédictions retenues, pas le nombre d’objets correctement reconnus. » Faire comparer les deux nombres et l’indicateur de pixels reclassés.
+2:00–3:00 · Adam · Étape Seuil. « Nous montons maintenant le seuil de 0,25 à 0,70. Les boîtes moins bien notées disparaissent. Les masques restent identiques : ce réglage filtre la détection, sans changer la segmentation. Le nombre de boîtes mesure des prédictions retenues, pas le nombre d’objets correctement reconnus. » Arhan règle le seuil ; Adam fait comparer les deux nombres et l’indicateur de pixels reclassés.
 
-3:00–4:00 · Étape Sombre. « Le seuil revient à 0,25 et les intensités sont multipliées par 0,35. Plusieurs véhicules restent détectés. Il serait donc abusif d’annoncer un échec systématique dans l’obscurité. Cet assombrissement ne simule ni le bruit d’un capteur ni tous les reflets d’une acquisition de nuit. »
+3:00–4:00 · Adam · Étape Sombre. « Le seuil revient à 0,25 et les intensités sont multipliées par 0,35. Plusieurs véhicules restent détectés. Il serait donc abusif d’annoncer un échec systématique dans l’obscurité. Cet assombrissement ne simule ni le bruit d’un capteur ni tous les reflets d’une acquisition de nuit. » Arhan lance l’étape et laisse quelques secondes pour observer.
 
-4:00–5:00 · Étape Bilan. « Nous avons rendu les trois sorties observables. Les pixels reclassés comparent deux prédictions ; ils ne mesurent pas une erreur par rapport à la réalité. Pour poursuivre, il faudrait annoter plusieurs séquences, mesurer chaque tâche et tester le matériel cible. Le partage peut économiser du calcul, mais chaque sortie doit être évaluée séparément. » Mettre le chronomètre en pause et revenir au diaporama.
+4:00–5:00 · Adam · Étape Bilan. « Nous avons rendu les trois sorties observables. Les pixels reclassés comparent deux prédictions ; ils ne mesurent pas une erreur par rapport à la réalité. Pour poursuivre, il faudrait annoter plusieurs séquences, mesurer chaque tâche et tester le matériel cible. Le partage peut économiser du calcul, mais chaque sortie doit être évaluée séparément. Revenons au diaporama pour interpréter ces observations. » Arhan met le chronomètre en pause et revient au diaporama.
 
 Secours : ouvrir directement demo/index.html pour les trois essais enregistrés. Le seuil libre nécessite le serveur ; dans ce mode, expliquer son rôle sans annoncer un nouveau calcul. Si le navigateur est indisponible, utiliser les diapositives 20 et 21, ainsi que synthese/illustrations/. Aucune vidéo ni connexion externe n’est nécessaire.
 
@@ -174,7 +174,7 @@ Sources : https://github.com/datvuthanh/HybridNets ; demo/Technique.md ; demo/Pr
 
 Adam · durée cible 40 s
 
-La comparaison met en évidence deux changements : les scores de véhicules éloignés varient et des boîtes apparaissent près des arbres sur l’image floue. Les poids et les seuils sont identiques ; c’est donc l’entrée qui change ici. Sans annotations de référence, nous décrivons des sorties, pas une baisse mesurée de précision. L’étape suivante serait d’annoter plusieurs séquences et de compter séparément les faux positifs, les objets manqués et les erreurs des masques.
+Retenons deux changements : les scores de véhicules éloignés varient et des boîtes apparaissent près des arbres sur l’image floue. Les poids et les seuils sont identiques ; c’est donc l’entrée qui change ici. Sans annotations de référence, nous décrivons des sorties, pas une baisse mesurée de précision. L’étape suivante serait d’annoter plusieurs séquences et de compter séparément les faux positifs, les objets manqués et les erreurs des masques.
 
 Sources : https://arxiv.org/abs/2203.09035 ; https://github.com/datvuthanh/HybridNets ; https://github.com/hustvl/YOLOP ; https://openaccess.thecvf.com/content_CVPR_2020/html/Yu_BDD100K_A_Diverse_Driving_Dataset_for_Heterogeneous_Multitask_Learning_CVPR_2020_paper.html
 
