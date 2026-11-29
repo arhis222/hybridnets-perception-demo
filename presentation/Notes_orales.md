@@ -122,9 +122,9 @@ Sources : https://arxiv.org/abs/2203.09035 ; https://github.com/datvuthanh/Hybri
 
 Adam · durée cible 55 s
 
-YOLOP est une alternative proche qui traite les mêmes grandes tâches. On peut aussi assembler trois modèles spécialisés. Cette solution peut dupliquer des calculs, mais permet de faire évoluer chaque composant indépendamment. Le choix dépend des performances par tâche, du matériel et du coût de maintenance. Les dépôts publics permettent d’expérimenter ces modèles. HybridNets reste ici notre cas d’étude publié en 2022 ; la question des approches plus récentes figure en annexe.
+YOLOP est une alternative proche qui traite les mêmes grandes tâches. On peut aussi assembler trois modèles spécialisés. Cette solution peut dupliquer des calculs, mais permet de faire évoluer chaque composant indépendamment. Le choix dépend des performances par tâche, du matériel et du coût de maintenance. Depuis HybridNets en 2022, d’autres modèles multitâches ont suivi, jusqu’à RMT-PPAD en 2025. Les dépôts publics rendent ces approches accessibles à l’expérimentation ; une adoption automobile de série n’est pas documentée ici.
 
-Sources :  https://arxiv.org/abs/2203.09035 ; https://github.com/datvuthanh/HybridNets ; https://github.com/hustvl/YOLOP ; https://openaccess.thecvf.com/content_CVPR_2020/html/Yu_BDD100K_A_Diverse_Driving_Dataset_for_Heterogeneous_Multitask_Learning_CVPR_2020_paper.html
+Sources : https://arxiv.org/abs/2203.09035 ; https://arxiv.org/abs/2508.06529 ; https://github.com/datvuthanh/HybridNets ; https://github.com/hustvl/YOLOP ; https://openaccess.thecvf.com/content_CVPR_2020/html/Yu_BDD100K_A_Diverse_Driving_Dataset_for_Heterogeneous_Multitask_Learning_CVPR_2020_paper.html
 
 ## Diapositive 16
 
@@ -230,6 +230,6 @@ Sources : https://arxiv.org/abs/2203.09035 ; https://github.com/datvuthanh/Hybri
 
 Adam · durée cible 0 s
 
-Pour la question sur 2026, citer deux successeurs documentés : YOLOPv2 annonce 83,4 % de mAP50 et 93,2 % de mIoU pour la route ; Sparse U-PDP annonce 84,1 % d’AP50 pour la classe véhicule et 93,0 % de mIoU pour la route. Ces chiffres viennent de publications différentes et leurs protocoles ne sont pas harmonisés ; ils n’établissent pas un classement direct. Pour prolonger l’étude, proposer des annotations vérifiées et un benchmark commun.
+Pour la question sur 2026, citer YOLOPv2 (2022), Sparse U-PDP (2023) et RMT-PPAD (2025). L’article original de Sparse U-PDP annonce 93,0 % de mIoU route avec CSP-Darknet ; une revue reprend 92,9 % dans un autre tableau. RMT-PPAD annonce 84,9 % de mAP50 en détection, 92,6 % de mIoU route et 56,8 % d’IoU lignes. Les auteurs signalent eux-mêmes une correction de l’incohérence entre les étiquettes de lignes à l’entraînement et au test : le grand écart avec les modèles plus anciens ne forme donc pas un classement direct. À l’oral, une seule phrase suffit : « RMT-PPAD atteint 56,8 % d’IoU lignes, mais son protocole de lignes a changé ; il faut le vérifier avant de comparer. »
 
-Sources : https://arxiv.org/abs/2203.09035 ; https://arxiv.org/abs/2208.11434 ; https://doi.org/10.1109/TITS.2023.3273286 ; https://github.com/datvuthanh/HybridNets ; https://github.com/hustvl/YOLOP ; https://openaccess.thecvf.com/content_CVPR_2020/html/Yu_BDD100K_A_Diverse_Driving_Dataset_for_Heterogeneous_Multitask_Learning_CVPR_2020_paper.html
+Sources : https://arxiv.org/abs/2203.09035 ; https://arxiv.org/abs/2208.11434 ; https://doi.org/10.1109/TITS.2023.3273286 ; https://arxiv.org/abs/2508.06529 ; https://github.com/datvuthanh/HybridNets ; https://github.com/hustvl/YOLOP ; https://openaccess.thecvf.com/content_CVPR_2020/html/Yu_BDD100K_A_Diverse_Driving_Dataset_for_Heterogeneous_Multitask_Learning_CVPR_2020_paper.html
