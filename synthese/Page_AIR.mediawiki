@@ -8,7 +8,7 @@ Veille technologique INFO5 · séance du 30 novembre 2026
 * '''Enseignant''' : Didier Donsez
 * '''Séance''' : 30 novembre 2026
 * '''Présentation''' : [[Media:VT2026_HybridNets.pdf|Diaporama PDF]]
-* '''Démonstration''' : [https://github.com/arhis222/VTS/tree/master/demo code et données], à lancer localement avec [https://github.com/arhis222/VTS/blob/master/Lancer_demo.command Lancer_demo.command] ; modèle préentraîné, parcours guidé et essais de secours.
+* '''Démonstration''' : archive interactive hors ligne ''HybridNets_demo_hors_ligne.zip'' à distribuer aux participants après téléchargement ; trois essais enregistrés, sans calcul du modèle dans le navigateur. L’inférence complète se lance localement avec ''Lancer_demo.command'' après installation.
 
 == Résumé ==
 
